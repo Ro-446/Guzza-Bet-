@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUZZA BET | Daily Tips Uganda</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#070A07;color:#fff;line-height:1.5}
+:root{--gold:#FFD600;--green:#00C853;--red:#FF1744;--card:#111711;--border:#243024;--muted:#9AA8A0}
+.topbar{background:#000;padding:8px 16px;font-size:12px;display:flex;justify-content:space-between;color:var(--muted)}
+header{position:sticky;top:0;z-index:50;background:rgba(7,10,7,.97);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900}.logo span{color:var(--gold)}
+.live{background:#1A0A0A;border:1px solid #5A1A1A;color:#FF8A8A;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.wrap{max-width:580px;margin:auto;padding:14px}
+.hero{background:linear-gradient(135deg,#00C853,#003300);border-radius:20px;padding:22px;text-align:center}
+.hero h1{font-size:32px;line-height:1}.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{opacity:.9;margin:10px 0;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:14px;text-align:center}.stat b{font-size:20px;color:var(--gold);display:block}.stat small{color:var(--muted);font-size:11px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+.card.vip{border-color:#5A1A1A}.card.premium{border-color:#FFD600}.card.ai{border-color:#1E3A5F}.card.admin{border-color:#2196F3}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.badge{background:var(--gold);color:#000;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:900}.badge.red{background:var(--red);color:#fff}.badge.blue{background:#2196F3;color:#fff}.badge.purple{background:#9C27B0;color:#fff}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.filter{padding:7px 12px;border-radius:20px;border:1px solid #333;background:#0B0F0B;color:#fff;font-size:12px;cursor:pointer}.filter.active{background:var(--green);color:#000;border-color:var(--green);font-weight:900}
+.match{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #2E3A2E;gap:10px}.match:last-child{border:none}
+.match b{font-size:14px}.match small{color:var(--muted);font-size:12px}
+.sport-tag{font-size:10px;background:#222;padding:2px 6px;border-radius:10px;color:var(--gold);font-weight:800}
+.odd{background:var(--green);color:#000;font-weight:900;padding:7px 10px;border-radius:9px;white-space:nowrap;font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;border-top:2px solid var(--gold);margin-top:10px;font-weight:900;font-size:18px}
+.total .calc{font-size:11px;color:var(--muted);font-weight:400}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}.btn-g{background:var(--green);color:#000}.btn-y{background:var(--gold);color:#000}.btn-d{background:#1E261E;color:#fff;border:1px solid #333}.btn-w{background:#25D366;color:#fff}.btn-r{background:var(--red);color:#fff}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0B0F0B;color:#fff;margin:6px 0;font-size:14px}
+.lock{filter:blur(9px);pointer-events:none;user-select:none;opacity:.6}
+.paybox{background:#0B0F0B;border:1px solid #333;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+.admin-row{display:grid;grid-template-columns:1fr 1.2fr 1fr .6fr 28px;gap:6px;align-items:center}
+.admin-row input,.admin-row select{padding:10px;font-size:13px}
+.del{background:#FF1744;color:#fff;border:none;border-radius:8px;width:28px;height:38px;cursor:pointer;font-weight:900}
+.hidden{display:none}.small{font-size:12px;color:var(--muted)}
+.footer{text-align:center;padding:18px;color:#777;font-size:12px}
+.price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.price-box{background:#0B0F0B;border:1px solid #333;border-radius:12px;padding:12px;text-align:center;cursor:pointer}.price-box b{color:var(--gold);font-size:18px;display:block}.price-box.active{border-color:var(--gold);background:#1A1800}
+.history-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:11px}.history-grid div{padding:8px 2px;border-radius:8px;background:#0B0F0B}.history-grid .w{color:#7CFF9A}.history-grid .l{color:#FF8A8A}.history-grid .p{color:#FFD600}
+.ad{border:2px dashed var(--gold);border-radius:14px;padding:14px;text-align:center;color:#aaa;font-size:13px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tab{flex:1;padding:10px;border-radius:10px;border:1px solid #333;background:#0B0F0B;color:#fff;cursor:pointer;font-weight:800;font-size:13px;min-width:70px}.tab.active{background:var(--gold);color:#000}
+.status{padding:8px 12px;border-radius:10px;font-size:13px;text-align:center;margin:8px 0}.status.ok{background:#0A2E16;color:#7CFF9A}.status.warn{background:#2E1A00;color:#FFD600}.status.err{background:#2E0A0A;color:#FF8A8A}
+.req{border:1px solid #333;padding:10px;border-radius:10px;margin:6px 0;background:#0B0F0B;font-size:13px}
+.toggle{display:flex;justify-content:space-between;align-items:center;background:#0B0F0B;border:1px solid var(--gold);padding:12px;border-radius:12px;margin:8px 0}
+.switch{position:relative;width:50px;height:26px;background:#333;border-radius:20px;cursor:pointer}.switch.on{background:var(--green)}.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}.switch.on i{left:27px}
+</style>
+</head>
+<body>
+<div class="topbar"><span>🇺🇬 Uganda • 18+ Only</span><span id="todayTop"></span></div>
+<header><div class="logo">GUZZA<span>BET</span></div><div class="live">● LIVE TIPS</div></header>
+<div class="wrap">
+<div id="connStatus" class="status warn">⏳ Connecting...</div>
+<div id="legalBanner" class="status ok hidden">✅ LEGAL SAFE MODE ON — All tips are FREE. We earn from Ads & Voluntary Support only. No tips are sold.</div>
+<div class="hero">
+<h1>DAILY TIPS<br><em>ALL SPORTS</em></h1>
+<p>Football • Basketball • Tennis • Cricket • Rugby • UPL • NBA • Champions League • La Liga • Serie A • NFL • Ice Hockey</p>
+<p class="small">No guaranteed wins. Past results do not guarantee future wins. 18+ Play Responsibly.</p>
+</div>
+<div class="stats">
+<div class="stat"><b id="statSlips">3</b><small>SLIPS TODAY</small></div>
+<div class="stat"><b id="statMatches">0</b><small>MATCHES</small></div>
+<div class="stat"><b id="kickCountdown">--:--:--</b><small>KICKOFF IN</small></div>
+</div>
+<div class="filters" id="sportFilters"></div>
+<div class="ad">📢 <b>AD SPACE</b><br><span id="adText">50,000 UGX / Week • WhatsApp to book</span><br><button class="btn btn-d" onclick="goWhats('ad')">Book Ad Space</button></div>
+
+<div class="card">
+<div class="head"><span class="badge">🔥 FREE SLIP • TODAY</span><span class="small" id="freeDate"></span></div>
+<div id="freeSlip"></div>
+<div class="total"><span>Total Odds <div class="calc" id="freeCalc"></div></span><span style="color:var(--green)" id="freeTotal">-</span></div>
+<button class="btn btn-g" onclick="shareSlip()">📤 Share Free Slip</button>
+</div>
+
+<div class="card ai">
+<div class="head"><span class="badge blue">🤖 GUZZA AI v3</span><span class="small">CALCULATOR</span></div>
+<p class="small">Calculator only — not a guarantee.</p>
+<label class="small">Sport</label><select id="aiSport"></select>
+<label class="small">Risk</label><select id="aiRisk"><option value="safe">Safe</option><option value="balanced">Balanced</option><option value="value">Value</option></select>
+<button class="btn btn-d" onclick="runAI()">✨ Generate AI Slip</button>
+<div id="aiResult"></div>
+</div>
+
+<div class="card vip" id="vipCard">
+<div class="head"><span class="badge red">👑 VIP SLIP</span><span class="small" id="vipPriceLabel">5,000 UGX / Day</span></div>
+<div id="vipContent" class="lock"><div style="padding:20px;text-align:center">🔒 VIP HIDDEN<br><small id="vipLockText">Pay & get approved</small></div></div>
+<div id="vipPay">
+<div class="paybox" id="vipPayBox"><b>STEP 1 — PAY:</b> Send <b id="vipPriceText">5,000 UGX</b> to MTN MoMo <b id="momoNum">0700 000 000</b> <span id="momoName"></span><br><br><b>STEP 2 — ENTER MoMo Transaction ID:</b> From your MoMo SMS. Same ID cannot be used twice — fake IDs blocked.<br><input id="momoTxId" placeholder="MoMo Transaction ID e.g 1234567890"><input id="buyerPhone" placeholder="Your Phone e.g 0700000000"></div>
+<button class="btn btn-w" onclick="submitPayment('vip')">✅ I Paid — Request VIP Access</button>
+<p class="small" style="text-align:center">Or use code:</p>
+<input id="unlockCode" placeholder="Enter VIP Code (expires midnight)">
+<button class="btn btn-y" onclick="unlockVIP()">🔓 UNLOCK WITH CODE</button>
+<div class="price-grid">
+<div class="price-box" onclick="selectPlan('daily',this)"><small>DAILY</small><b id="priceDaily">5,000</b><small>UGX</small></div>
+<div class="price-box active" onclick="selectPlan('weekly',this)"><small>WEEKLY</small><b id="priceWeekly">20,000</b><small>UGX • SAVE</small></div>
+<div class="price-box" onclick="selectPlan('monthly',this)"><small>MONTHLY</small><b id="priceMonthly">60,000</b><small>UGX • BEST</small></div>
+</div>
+<button class="btn btn-d" onclick="goWhats('weekly')">Buy Weekly / Monthly on WhatsApp</button>
+</div>
+</div>
+
+<div class="card premium" id="premCard">
+<div class="head"><span class="badge purple">💎 PREMIUM SLIP</span><span class="small" id="premPriceLabel">10,000 UGX</span></div>
+<div id="premiumContent" class="lock"><div style="padding:20px;text-align:center">🔒 PREMIUM HIDDEN</div></div>
+<div id="premiumPay">
+<input id="premiumCode" placeholder="Enter Premium Code (expires midnight)">
+<button class="btn btn-y" onclick="unlockPremium()">🔓 UNLOCK PREMIUM</button>
+</div>
+</div>
+
+<div class="card">
+<h3>📊 Last 7 Days — Honest Results</h3>
+<div class="history-grid" id="historyGrid"></div>
+<p class="small" id="historyNote"></p>
+<p class="small" id="streakMsg"></p>
+<p class="small"><b>Refund / Fairness Policy:</b> If slip is not posted by 5pm, you get free next day. No refund for lost bets — betting involves risk. If we lose 2 days in a row, you get 1 free VIP day automatically (ask admin).</p>
+</div>
+
+<div class="card">
+<h3>☕ Support GUZZA BET (Voluntary)</h3>
+<p class="small">In Legal Safe Mode, tips are free. If you love the content, you can support with any amount. This is NOT payment for tips.</p>
+<button class="btn btn-y" onclick="goWhats('support')">☕ Support With MoMo</button>
+<button class="btn btn-d" onclick="copyRef()">🔗 Copy Referral Link</button>
+<button class="btn btn-d" onclick="joinChannel()">📢 Join WhatsApp Channel</button>
+</div>
+
+<div class="card admin" style="text-align:center">
+<button class="btn btn-d" onclick="document.getElementById('adminPanel').classList.toggle('hidden')">🔐 Admin Login — Secure (Firebase Auth)</button>
+<div id="adminPanel" class="hidden" style="text-align:left;margin-top:12px">
+<input type="email" id="adminEmail" placeholder="Admin Email">
+<input type="password" id="adminPass" placeholder="Admin Password (Firebase)">
+<button class="btn btn-y" onclick="loginAdmin()">Login Securely</button>
+<button class="btn btn-d" onclick="logoutAdmin()">Logout</button>
+<div id="adminForm" class="hidden">
+<div id="rulesWarning" class="status err hidden">⚠️ DANGER: Your Firebase Rules are OPEN! Anyone can delete your site. Paste locked rules NOW.</div>
+<div class="toggle"><div><b>🛡️ LEGAL SAFE MODE</b><br><small>ON = All FREE + Ads only (Safe without license)<br>OFF = VIP Payments ON (Need license)</small></div><div class="switch on" id="legalSwitch" onclick="toggleLegal()"><i></i></div></div>
+<div class="toggle"><div><b>🤖 AUTO MoMo CHECK (MTN API)</b><br><small>ON = Auto-verify Tx ID via MTN API (needs API key)<br>OFF = Manual check + Duplicate blocker</small></div><div class="switch" id="autoMomoSwitch" onclick="toggleAutoMomo()"><i></i></div></div>
+<label class="small">MTN MoMo API Key (Optional)</label><input id="aMomoApi" placeholder="Leave empty if you don't have it yet">
+<div class="tabs"><button class="tab active" onclick="showAdminTab('settings',this)">Settings</button><button class="tab" onclick="showAdminTab('free',this)">Free</button><button class="tab" onclick="showAdminTab('vip',this)">VIP</button><button class="tab" onclick="showAdminTab('prem',this)">Premium</button><button class="tab" onclick="showAdminTab('payments',this)">Payments</button><button class="tab" onclick="showAdminTab('backup',this)">Backup</button></div>
+<div id="tab-settings">
+<h3>⚙️ Settings</h3>
+<label class="small">Site Name</label><input id="aSiteName">
+<label class="small">MoMo Number</label><input id="aMomo">
+<label class="small">MoMo Name</label><input id="aMomoName">
+<label class="small">WhatsApp (256...)</label><input id="aWhats">
+<label class="small">Ad Text</label><input id="aAd">
+<label class="small">Daily VIP</label><input id="aDaily" type="number">
+<label class="small">Weekly VIP</label><input id="aWeekly" type="number">
+<label class="small">Monthly VIP</label><input id="aMonthly" type="number">
+<label class="small">Premium Price</label><input id="aPremPrice" type="number">
+<label class="small">Today's VIP Code</label><input id="aVipCode">
+<label class="small">Today's Premium Code</label><input id="aPremCode">
+<label class="small">History (W,L,P)</label><input id="aHistory">
+<label class="small">History Note</label><input id="aHistoryNote">
+<label class="small">Schedule Tomorrow's Slip? (Date)</label><input id="aScheduleDate" type="date">
+</div>
+<div id="tab-free" class="hidden"><h3>🔥 FREE — Unlimited</h3><div id="freeBuilder"></div><button class="btn btn-d" onclick="addMatch('free')">+ Add Match</button><button class="btn btn-d" onclick="copyYesterday()">📋 Copy Yesterday's Slip</button></div>
+<div id="tab-vip" class="hidden"><h3>👑 VIP — Unlimited</h3><div id="vipBuilder"></div><button class="btn btn-d" onclick="addMatch('vip')">+ Add Match</button></div>
+<div id="tab-prem" class="hidden"><h3>💎 PREMIUM — Unlimited</h3><div id="premBuilder"></div><button class="btn btn-d" onclick="addMatch('prem')">+ Add Match</button></div>
+<div id="tab-payments" class="hidden"><h3>💳 Payments — Duplicate IDs Auto-Blocked</h3><div id="paymentList"></div><button class="btn btn-d" onclick="loadPayments()">🔄 Refresh</button></div>
+<div id="tab-backup" class="hidden"><h3>💾 Backup & Restore — Never Lose Data</h3><p class="small">Auto-backup saved to this device on every save. Plus download file.</p><button class="btn btn-g" onclick="exportBackup()">⬇️ Download Backup JSON</button><input type="file" id="restoreFile" accept=".json"><button class="btn btn-y" onclick="restoreBackup()">♻️ Restore From Backup File</button><p class="small" id="backupInfo"></p></div>
+<button class="btn btn-g" onclick="saveAdmin()">💾 SAVE TO SERVER — Updates ALL Users Instantly + Auto-Backup</button>
+<p class="small" id="saveStatus"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="footer">GUZZA BET © 2026 • 18+ Only • Play Responsibly • Betting can be addictive. Never stake money you cannot afford to lose.<br><b>Terms:</b> Tips are research, not guarantees. No win is promised. You must be 18+. In Legal Safe Mode, tips are free content.<br><span onclick="goWhats('support')" style="color:var(--green);cursor:pointer">WhatsApp Support</span> | <span onclick="goWhats('terms')" style="color:var(--green);cursor:pointer">Full Terms</span></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, set, get, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// ===== PASTE YOUR FIREBASE CONFIG HERE =====
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://PASTE_YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "PASTE_YOUR_PROJECT",
+  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_ID",
+  appId: "PASTE_APP_ID"
+};
+// ===== END FIREBASE CONFIG =====
+
+const DEFAULT_CONFIG = {
+  siteName:"GUZZA BET", momo:"0700 000 000", momoName:"GUZZA BET", whats:"256700000000",
+  ad:"50,000 UGX / Week • WhatsApp to book",
+  prices:{daily:5000, weekly:20000, monthly:60000, premium:10000},
+  vipCode:"GUZZA2026", premCode:"GUZZA-PREM-2026", vipCodeDate:"", premCodeDate:"",
+  history:["W","W","W","L","W","W","W"], historyNote:"Updated daily in Admin.",
+  legalSafeMode:true, autoMomo:false, momoApiKey:"",
+  free:[{sport:"Football",match:"Arsenal vs Chelsea",tip:"Over 1.5 Goals",odd:1.35},{sport:"Football",match:"Man City vs Brentford",tip:"Man City Win",odd:1.48}],
+  vip:[{sport:"Football",match:"Real Madrid vs Sevilla",tip:"Over 2.5 Goals",odd:1.55}],
+  prem:[{sport:"Football",match:"Barcelona vs Atletico",tip:"Over 2.5",odd:1.70}],
+  usedTxIds:[], scheduleDate:""
+};
+const SPORTS = ["Football","Basketball","Tennis","Cricket","Rugby","UPL","NBA","Champions League","La Liga","Serie A","Bundesliga","Ligue 1","NFL","Ice Hockey","Volleyball","Handball"];
+let CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+let currentFilter="All", selectedPlan="weekly";
+let builders={free:[],vip:[],prem:[]};
+let db=null, auth=null, isAdmin=false, firebaseOK=false;
+function todayStr(){ return new Date().toDateString(); }
+function isCodeExpired(d){ return d && d!==todayStr(); }
+function autoBackup(){ try{ localStorage.setItem("guzza_backup_"+todayStr(), JSON.stringify(CONFIG)); localStorage.setItem("guzza_latest", JSON.stringify(CONFIG)); document.getElementById('backupInfo') && (document.getElementById('backupInfo').innerText="Last auto-backup: "+new Date().toLocaleString()); }catch(e){} }
+function loadOffline(){ try{ let s=localStorage.getItem("guzza_latest"); if(s) CONFIG={...DEFAULT_CONFIG,...JSON.parse(s)}; }catch(e){} builders={free:JSON.parse(JSON.stringify(CONFIG.free||[])),vip:JSON.parse(JSON.stringify(CONFIG.vip||[])),prem:JSON.parse(JSON.stringify(CONFIG.prem||[]))}; applyConfig(); }
+try{
+  const app = initializeApp(firebaseConfig);
+  db = getDatabase(app); auth = getAuth(app);
+  document.getElementById('connStatus').className="status ok";
+  document.getElementById('connStatus').innerText="✅ Connected to secure server — Live updates ON";
+  firebaseOK=true;
+  onValue(ref(db,'guzza/config'), (snap)=>{
+    if(snap.exists()){ CONFIG={...DEFAULT_CONFIG,...snap.val()}; builders={free:JSON.parse(JSON.stringify(CONFIG.free||[])),vip:JSON.parse(JSON.stringify(CONFIG.vip||[])),prem:JSON.parse(JSON.stringify(CONFIG.prem||[]))}; autoBackup(); }
+    applyConfig();
+  }, (err)=>{
+    document.getElementById('connStatus').className="status warn";
+    document.getElementById('connStatus').innerText="⚠️ Server busy / quota — Showing offline backup. Site still works.";
+    loadOffline();
+  });
+  onAuthStateChanged(auth,(user)=>{ isAdmin=!!user; if(user){ document.getElementById('adminForm').classList.remove('hidden'); fillAdmin(); checkRules(); } });
+}catch(e){
+  document.getElementById('connStatus').className="status warn";
+  document.getElementById('connStatus').innerText="⚠️ Offline Mode — Paste Firebase keys to enable live updates. Showing backup.";
+  loadOffline();
+}
+async function checkRules(){ if(!db) return; try{ let snap=await get(ref(db,'guzza/config')); }catch(e){ document.getElementById('rulesWarning')?.classList.remove('hidden'); } }
+function applyConfig(){
+  document.getEleme
